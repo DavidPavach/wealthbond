@@ -1,0 +1,39 @@
+import { useEffect } from "react";
+
+// Stores
+import { useAuthFlow } from "@/stores/authFlow";
+
+// Components
+import Form from "./Form";
+import Logo from "@/components/Logo";
+
+
+const Index = () => {
+
+    const { isVerifying } = useAuthFlow();
+
+    useEffect(() => {
+        if (!isVerifying) {
+            // Redirect to create page if not in verification flow
+            window.location.href = '/create';
+        }
+    }, [isVerifying]);
+
+    return (
+        <main className="z-5 relative drop-shadow-md p-4 md:p-6 xl:p-8 rounded-2xl w-full max-w-xl overflow-hidden">
+            <div className="mx-auto w-fit">
+                <Logo />
+            </div>
+            <div className="my-8 text-center">
+                <h1 className="mb-2 font-bold text-xl md:text-2xl xl:text-3xl">KYC</h1>
+                <p className="text-muted-foreground">
+                    Complete or skip your KYC to Continue
+                </p>
+            </div>
+            <Form />
+
+        </main>
+    );
+}
+
+export default Index;
