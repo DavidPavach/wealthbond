@@ -30,7 +30,7 @@ export default function Navbar() {
                             className={`relative text-sm transition-colors text-muted-foreground hover:text-foreground hover:font-medium }`
                             }
                         >
-                            {({ isActive }) => (
+                            {({ isActive }: { isActive: boolean }) => (
                                 <>
                                     {item.label}
                                     {isActive && (
