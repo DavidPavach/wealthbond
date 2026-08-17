@@ -16,7 +16,7 @@ export default function Navbar() {
                 <Link to="/" className="flex items-center gap-x-1">
                     <Logo classNames="size-6 md:size-7 xl:size-8" />
                     <span className="font-heading text-xl md:text-2xl xl:text-3xl tracking-tight">Wealth-bond</span>
-                    <span className="mt-3 text-primary eyebrow">Finance</span>
+                    <span className="mt-1 text-primary eyebrow">Finance</span>
                 </Link>
 
                 <nav className="hidden lg:flex items-center gap-10" aria-label="Primary">
