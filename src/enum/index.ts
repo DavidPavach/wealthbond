@@ -47,7 +47,7 @@ export const coinMap: Record<string, string> = {
   "binance coin": 'binancecoin'
 };
 
-//Coin Logos, Symbol and Name
+// Coin Logos, Symbol and Name
 export const coinMeta: Record<string, { name: string; symbol: string; logo: string }> = {
   bitcoin: { name: "Bitcoin", symbol: "BTC", logo: "/coins/bitcoin.svg" },
   ethereum: { name: "Ethereum", symbol: "ETH", logo: "/coins/ethereum.svg" },

@@ -2,8 +2,18 @@ import { createFileRoute } from '@tanstack/react-router';
 
 // Components
 import Services from "@/pages/Home/Services";
+import { APP_NAME } from '../__root';
 
 export const Route = createFileRoute('/_home/services')({
+
+  head: () => ({
+    meta: [
+      {
+        title: `Services | ${APP_NAME}`,
+      },
+    ],
+  }),
+
   component: RouteComponent,
 })
 

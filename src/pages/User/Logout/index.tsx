@@ -51,7 +51,7 @@ const Index = () => {
                     <Button
                         asChild
                         variant="outline"
-                        className="flex-1 rounded-2xl h-12 font-medium text-[11px] md:text-xs xl:text-sm"
+                        className="flex-1 rounded-2xl h-12 font-medium smallText"
                     >
                         <Link to={"/dashboard"}>
                             <ArrowLeft2 className="size-4 md:size-4.5 xl:size-5" />

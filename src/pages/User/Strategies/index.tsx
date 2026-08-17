@@ -61,28 +61,28 @@ const Index = () => {
 
                                 {/* Metrics */}
                                 <div className="space-y-3">
-                                    <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                    <div className="flex justify-between smallText">
                                         <span className="text-muted-foreground">Min Investment</span>
                                         <span className="font-medium text-foreground">
                                             {formatCurrency(plan.minValue)}
                                         </span>
                                     </div>
 
-                                    <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                    <div className="flex justify-between smallText">
                                         <span className="text-muted-foreground">Max Investment</span>
                                         <span className="font-medium text-foreground">
                                             {formatCurrency(plan.maxValue)}
                                         </span>
                                     </div>
 
-                                    <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                    <div className="flex justify-between smallText">
                                         <span className="text-muted-foreground">ROI</span>
                                         <span className="font-semibold text-primary">
                                             {plan.roi}%
                                         </span>
                                     </div>
 
-                                    <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                    <div className="flex justify-between smallText">
                                         <span className="text-muted-foreground">Duration</span>
                                         <span className="font-medium text-foreground">
                                             {plan.durationDays} day
@@ -90,7 +90,7 @@ const Index = () => {
                                         </span>
                                     </div>
 
-                                    <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                    <div className="flex justify-between smallText">
                                         <span className="text-muted-foreground">
                                             Max Re-staking
                                         </span>

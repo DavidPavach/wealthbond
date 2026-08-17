@@ -130,7 +130,7 @@ export default function CryptoForm() {
               onCheckedChange={(val) => setFormData({ ...formData, agreed: Boolean(val) })}
               className="data-[state=checked]:bg-blue-600 dark:data-[state=checked]:bg-blue-700 data-[state=checked]:border-blue-600 dark:data-[state=checked]:border-blue-700 data-[state=checked]:text-white" />
             <div className="gap-1.5 grid font-normal">
-              <p className="font-medium text-[11px] md:text-xs xl:text-sm leading-none">
+              <p className="font-medium leading-none smallText">
                 Agree to Terms
               </p>
               <p className="text-[11px] text-muted-foreground md:text-xs xl:text-sm leading-4">

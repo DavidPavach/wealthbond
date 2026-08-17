@@ -42,7 +42,7 @@ const Index = () => {
                 <div className="absolute inset-0 flex items-center">
                     <div className="border-border border-t w-full"></div>
                 </div>
-                <div className="relative flex justify-center text-[11px] md:text-xs xl:text-sm">
+                <div className="relative flex justify-center smallText">
                     <span className="bg-background px-2 text-muted-foreground">or continue with</span>
                 </div>
             </div>

@@ -1,6 +1,3 @@
-import { useEffect } from "react";
-import { useNavigate } from "@tanstack/react-router";
-
 // Services and Libs
 import { useSocket } from "@/services/socket.service";
 import { getId } from "@/lib/token";
@@ -11,16 +8,7 @@ import Header from "@/components/Header";
 
 const UserLayout = ({ children }: { children: React.ReactNode }) => {
 
-    const navigate = useNavigate();
-
     const userId = getId();
-
-    useEffect(() => {
-        if (!userId) {
-            navigate({ to: "/login", replace: true });
-        }
-    }, [userId, navigate]);
-
     useSocket(userId ?? "");
 
 

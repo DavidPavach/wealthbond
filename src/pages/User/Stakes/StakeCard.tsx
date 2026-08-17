@@ -134,7 +134,7 @@ const StakeCard = ({ investment }: StakeCardProps) => {
                         </div>
                         <div>
                             <p className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs">Started</p>
-                            <p className="font-medium text-[11px] md:text-xs xl:text-sm">{formatDate(investment.startedAt)}</p>
+                            <p className="font-medium smallText">{formatDate(investment.startedAt)}</p>
                         </div>
                     </div>
 
@@ -144,7 +144,7 @@ const StakeCard = ({ investment }: StakeCardProps) => {
                         </div>
                         <div>
                             <p className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs">Ends</p>
-                            <p className="font-medium text-[11px] md:text-xs xl:text-sm">{formatDate(investment.endsAt)}</p>
+                            <p className="font-medium smallText">{formatDate(investment.endsAt)}</p>
                         </div>
                     </div>
                 </div>

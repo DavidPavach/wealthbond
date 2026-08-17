@@ -51,7 +51,7 @@ const RegistrationSuccess = () => {
                         <ShieldTick variant="Bold" className="size-3 md:size-3.5 xl:size-4 text-secondary-foreground" />
                     </div>
                     <div>
-                        <p className="font-medium text-[11px] md:text-xs xl:text-sm">
+                        <p className="font-medium smallText">
                             Your account is secure
                         </p>
                         <p className="mt-1 text-[10px] text-muted-foreground md:text-[11px] xl:text-xs leading-5">

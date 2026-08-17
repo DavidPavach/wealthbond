@@ -111,14 +111,14 @@ const Index = () => {
             <section className="space-y-2 bg-card p-4 md:p-5 xl:p-6 border border-border rounded-xl">
                 <h2 className="font-semibold text-sm md:text-base xl:text-lg">Account Status</h2>
 
-                <div className="flex justify-between mt-4 text-[11px] md:text-xs xl:text-sm">
+                <div className="flex justify-between mt-4 smallText">
                     <span>Email Verified</span>
                     <span className={user.isVerified ? "text-green-500" : "text-destructive"}>
                         {user.isVerified ? "Verified" : "Not Verified"}
                     </span>
                 </div>
 
-                <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                <div className="flex justify-between smallText">
                     <span>Account Status</span>
                     <span className={user.isSuspended ? "text-destructive" : "text-green-500"}>
                         {user.isSuspended ? "Suspended" : "Active"}
@@ -130,7 +130,7 @@ const Index = () => {
             <section className="space-y-4 bg-card p-4 md:p-5 xl:p-6 border border-border rounded-xl" id="kyc">
                 <h2 className="font-semibold text-sm md:text-base xl:text-lg">Identity Verification (KYC)</h2>
 
-                <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                <div className="flex justify-between smallText">
                     <span>Status</span>
                     <span className={`${user.kyc.status === "pending" ? "text-yellow-500" : user.kyc.status === "accepted" ? "text-green-500" : "text-destructive"} capitalize`}>{user.kyc.status}</span>
                 </div>

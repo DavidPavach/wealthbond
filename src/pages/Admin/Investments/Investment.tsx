@@ -78,7 +78,7 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
                     <div className="flex md:flex-row flex-col md:justify-between md:items-center gap-2">
                         <div className="min-w-0">
                             <CardTitle className="text-base md:text-lg xl:text-xl">Investments</CardTitle>
-                            <CardDescription className="text-[11px] md:text-xs xl:text-sm">
+                            <CardDescription className="smallText">
                                 View investment details and cancel when needed.
                             </CardDescription>
                         </div>
@@ -112,7 +112,7 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
                                                         </Badge>
                                                     </div>
 
-                                                    <CardDescription className="mt-1 text-[11px] md:text-xs xl:text-sm">
+                                                    <CardDescription className="mt-1 smallText">
                                                         Capital: <span className="font-semibold text-secondary">{formatCurrency(inv.capital)}</span>{" "}
                                                         • ROI: <span className="font-semibold text-orange-600 dark:text-orange-400">{inv.roi}%</span>{" "}
                                                         • Return: <span className="font-semibold text-green-600 dark:text-green-400">{formatCurrency(inv.returnAmount)}</span>
@@ -121,7 +121,7 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
 
                                                 <AlertDialog>
                                                     <AlertDialogTrigger asChild>
-                                                        <Button type="button" variant="destructive" disabled={isCancelled || updateInts.isPending} className="text-[11px] md:text-xs xl:text-sm shrink-0">
+                                                        <Button type="button" variant="destructive" disabled={isCancelled || updateInts.isPending} className="smallText shrink-0">
                                                             {isCancelled ? "Cancelled" : updateInts.isPending ? "Cancelling…" : "Cancel"}
                                                         </Button>
                                                     </AlertDialogTrigger>
@@ -156,7 +156,7 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
                                                     </Avatar>
 
                                                     <div className="min-w-0">
-                                                        <div className="font-semibold text-[11px] md:text-xs xl:text-sm truncate capitalize">
+                                                        <div className="font-semibold truncate capitalize smallText">
                                                             {inv.user.username}
                                                         </div>
                                                         <div className="text-muted-foreground md:text-[11px] xl:text-xs truncate text=-[10px]">{inv.user.email}</div>
@@ -165,7 +165,7 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
 
                                                 <Separator className="my-3" />
 
-                                                <dl className="gap-2 grid text-[11px] md:text-xs xl:text-sm">
+                                                <dl className="gap-2 grid smallText">
                                                     <div className="flex justify-between items-center gap-3">
                                                         <dt className="text-muted-foreground">Account ID</dt>
                                                         <dd className="font-medium truncate">{inv.user.accountId}</dd>

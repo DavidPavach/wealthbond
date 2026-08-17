@@ -49,7 +49,7 @@ const Index = () => {
 
             <section className="flex gap-x-1 bg-muted mx-auto mt-6 p-1 rounded-2xl max-w-6xl">
                 {["deposit", "withdrawal", "referral", "bonus", "penalty", "roi"].map((item) => (
-                    <button key={item} type="button" onClick={() => setTab(item)} className="relative flex-1 p-1 rounded-xl overflow-hidden font-medium text-[11px] md:text-xs xl:text-sm cursor-pointer">
+                    <button key={item} type="button" onClick={() => setTab(item)} className="relative flex-1 p-1 rounded-xl overflow-hidden font-medium cursor-pointer smallText">
                         {tab === item && (
                             <motion.div layoutId="active-tab" transition={{ type: "spring", stiffness: 400, damping: 30 }}
                                 className={["absolute inset-0 shadow-sm rounded-xl",

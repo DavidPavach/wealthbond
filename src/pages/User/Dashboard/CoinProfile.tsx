@@ -112,13 +112,13 @@ const CoinProfile = () => {
 
                                 <div className="text-right">
                                     <div className="font-medium">{formatCurrency(asset.price)}</div>
-                                    <div className={`text-[11px] md:text-xs xl:text-sm ${asset.priceChange24h >= 0 ? "text-green-500" : "text-destructive"}`}>
+                                    <div className={`smallText ${asset.priceChange24h >= 0 ? "text-green-500" : "text-destructive"}`}>
                                         {formatPercentage(asset.priceChange24h)}
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="mt-2 text-[11px] md:text-xs xl:text-sm">
+                            <div className="mt-2 smallText">
                                 <div className="text-muted-foreground">Available Balance</div>
                                 <div className="font-medium">
                                     {!see ? "••••••" : formatCurrency(asset.balance)}

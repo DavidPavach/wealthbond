@@ -178,7 +178,7 @@ export function ReferralsList({ referrals }: { referrals: AdminReferral[] }) {
                                                         <p className="font-semibold text-[10px] text-muted-foreground md:text-[11px] xl:text-xs">
                                                             Referrer
                                                         </p>
-                                                        <p className="font-medium text-[11px] md:text-xs xl:text-sm truncate first-letter:uppercase">
+                                                        <p className="font-medium truncate first-letter:uppercase smallText">
                                                             {referrer.username}{" "}
                                                             <span className="text-muted-foreground">
                                                                 • {referrer.email}

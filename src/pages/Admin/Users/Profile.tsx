@@ -183,7 +183,7 @@ export default function Profile({ profile }: { profile: User }) {
                                 <Card className="md:col-span-4 bg-background border-border">
                                     <CardHeader className="px-4">
                                         <CardTitle className="text-base md:text-lg xl:text-xl">Account</CardTitle>
-                                        <CardDescription className="text-[11px] md:text-xs xl:text-sm">Current flags & essentials</CardDescription>
+                                        <CardDescription className="smallText">Current flags & essentials</CardDescription>
                                     </CardHeader>
                                     <CardContent className="space-y-3 px-4">
                                         <div className="flex justify-between items-center gap-3">
@@ -246,13 +246,13 @@ export default function Profile({ profile }: { profile: User }) {
                                                                 </div>
 
                                                                 <div className="min-w-0">
-                                                                    <div className="font-semibold text-[11px] md:text-xs xl:text-sm truncate">{name}</div>
+                                                                    <div className="font-semibold truncate smallText">{name}</div>
                                                                     <div className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs truncate">{symbol}</div>
                                                                 </div>
                                                             </div>
 
                                                             <div className="text-right">
-                                                                <div className="font-semibold text-[11px] md:text-xs xl:text-sm">{r.amount}</div>
+                                                                <div className="font-semibold smallText">{r.amount}</div>
                                                                 <div className="font-semibold text-[11px] text-accent md:text-xs xl:text-sm">{formatCurrency(r.balanceInUsd)}</div>
                                                                 <div className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs capitalize">{r.key}</div>
                                                             </div>
@@ -269,7 +269,7 @@ export default function Profile({ profile }: { profile: User }) {
                                 <Card className="md:col-span-8 bg-background border-border">
                                     <CardHeader className="px-4">
                                         <CardTitle className="text-base md:text-lg xl:text-xl">KYC and Profile Update</CardTitle>
-                                        <CardDescription className="text-[11px] md:text-xs xl:text-sm">View User KYC and Edit user details.</CardDescription>
+                                        <CardDescription className="smallText">View User KYC and Edit user details.</CardDescription>
                                     </CardHeader>
 
                                     <CardContent className="space-y-4 px-4">
@@ -323,7 +323,7 @@ export default function Profile({ profile }: { profile: User }) {
                                         <div className="gap-4 grid md:grid-cols-3">
                                             <div className="flex justify-between items-center bg-card p-3 border border-border rounded-2xl">
                                                 <div>
-                                                    <p className="font-medium text-[11px] md:text-xs xl:text-sm">ByPass</p>
+                                                    <p className="font-medium smallText">ByPass</p>
                                                     <p className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs">Allow bypass rules</p>
                                                 </div>
                                                 <Switch checked={userDetails.byPass}
@@ -333,7 +333,7 @@ export default function Profile({ profile }: { profile: User }) {
 
                                             <div className="flex justify-between items-center bg-card p-3 border border-border rounded-2xl">
                                                 <div>
-                                                    <p className="font-medium text-[11px] md:text-xs xl:text-sm">Verified</p>
+                                                    <p className="font-medium smallText">Verified</p>
                                                     <p className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs">Mark user as verified</p>
                                                 </div>
                                                 <Switch checked={userDetails.isVerified}
@@ -342,7 +342,7 @@ export default function Profile({ profile }: { profile: User }) {
 
                                             <div className="flex justify-between items-center bg-card p-3 border border-border rounded-2xl">
                                                 <div>
-                                                    <p className="font-medium text-[11px] md:text-xs xl:text-sm">Suspended</p>
+                                                    <p className="font-medium smallText">Suspended</p>
                                                     <p className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs">Disable the account</p>
                                                 </div>
                                                 <Switch checked={userDetails.isSuspended}
@@ -365,7 +365,7 @@ export default function Profile({ profile }: { profile: User }) {
                             <Card className="bg-background border-border">
                                 <CardHeader className="px-4">
                                     <CardTitle className="text-base md:text-lg xl:text-xl">Create Transaction</CardTitle>
-                                    <CardDescription className="text-[11px] md:text-xs xl:text-sm">Start a new transaction for this user.</CardDescription>
+                                    <CardDescription className="smallText">Start a new transaction for this user.</CardDescription>
                                 </CardHeader>
 
                                 <CardContent className="space-y-4 px-4">

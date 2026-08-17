@@ -92,7 +92,7 @@ export default function PlanEditor({ plans }: { plans: Plans[] }) {
                     <div className="flex md:flex-row flex-col md:justify-between md:items-center gap-2">
                         <div className="min-w-0">
                             <CardTitle className="text-sm md:text-base xl:text-lg">Plans</CardTitle>
-                            <CardDescription className="text-[11px] md:text-xs xl:text-sm">
+                            <CardDescription className="smallText">
                                 Edit title, type, limits, ROI, duration and max executions.
                             </CardDescription>
                         </div>

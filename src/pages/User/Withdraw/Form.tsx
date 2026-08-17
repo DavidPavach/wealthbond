@@ -156,7 +156,7 @@ export default function Form() {
                 <Card className="bg-inherit shadow-lg p-4 border-border">
                     <CardHeader className="border-border border-b">
                         <CardTitle className="text-sm md:text-base xl:text-lg">Withdrawal Details</CardTitle>
-                        <CardDescription className="text-[11px] md:text-xs xl:text-sm">Select your cryptocurrency and enter your withdrawal details</CardDescription>
+                        <CardDescription className="smallText">Select your cryptocurrency and enter your withdrawal details</CardDescription>
                     </CardHeader>
 
                     <CardContent className="pt-6">
@@ -263,24 +263,24 @@ export default function Form() {
                             {formData.coin && formData.amount && (
                                 <div className="bg-muted/30 p-4 border border-border rounded-lg">
                                     <div className="space-y-2">
-                                        <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                        <div className="flex justify-between smallText">
                                             <span className="text-muted-foreground">Coin</span>
                                             <span className="font-medium text-foreground">{selectedCoin?.label}</span>
                                         </div>
-                                        <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                        <div className="flex justify-between smallText">
                                             <span className="text-muted-foreground">Amount</span>
                                             <span className="font-medium text-foreground">
                                                 {formData.amount} {selectedCoin?.label.split(" ")[0].toUpperCase()}
                                             </span>
                                         </div>
                                         {requiresNetwork && formData.network && (
-                                            <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                            <div className="flex justify-between smallText">
                                                 <span className="text-muted-foreground">Network</span>
                                                 <span className="font-medium text-foreground">{formData.network}</span>
                                             </div>
                                         )}
                                         <div className="mt-2 pt-2 border-border border-t">
-                                            <div className="flex justify-between text-[11px] md:text-xs xl:text-sm">
+                                            <div className="flex justify-between smallText">
                                                 <span className="text-muted-foreground">Destination</span>
                                                 <span className="max-w-xs font-mono font-medium text-foreground text-xs truncate">
                                                     {formData.walletAddress || "Pending..."}
