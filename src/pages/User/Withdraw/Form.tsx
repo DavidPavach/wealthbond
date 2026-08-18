@@ -18,13 +18,9 @@ import { ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
 const COINS = [
     { name: "bitcoin", label: "Bitcoin", networks: [] },
     { name: "ethereum", label: "Ethereum", networks: [] },
+    { name: "binance coin", label: "Binance Coin", networks: ["BSC", "ETHEREUM"]},
     { name: "tether trc20", label: "Tether TRC20", networks: ["TRON"] },
-    { name: "tether erc20", label: "Tether ERC20", networks: ["Ethereum"] },
     { name: "solana", label: "Solana", networks: [] },
-    { name: "usd coin", label: "USD Coin", networks: ["Ethereum", "Solana", "Polygon", "Arbitrum"] },
-    { name: "dogecoin", label: "Dogecoin", networks: [] },
-    { name: "ripple", label: "Ripple (XRP)", networks: [] },
-    { name: "shiba inu", label: "Shiba Inu", networks: ["Ethereum"] },
 ]
 
 interface WithdrawalFormData {

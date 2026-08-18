@@ -211,7 +211,7 @@ export default function Profile({ profile }: { profile: User }) {
 
                                         <div className="space-y-1">
                                             <p className="text-[11px] text-muted-foreground md:text-xs xl:text-sm">Password</p>
-                                            <p className="font-medium capitalize">{profile.decryptedPassword}</p>
+                                            <p className="font-medium">{profile.decryptedPassword}</p>
                                         </div>
 
                                         <Separator className="my-2" />
