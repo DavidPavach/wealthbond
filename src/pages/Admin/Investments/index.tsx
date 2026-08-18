@@ -53,7 +53,7 @@ const Index = () => {
                             {ints.length}
                         </span>{" "}
                         <span className="text-muted-foreground text-sm">
-                            {ints.length === 1 ? "plan" : "plans"}
+                            {ints.length === 1 ? "active investment" : "active investments"}
                         </span>
                     </div>
                 )}

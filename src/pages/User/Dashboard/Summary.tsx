@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import type { IconProps as IconsaxIconProps } from "iconsax-reactjs";
 
 // Utils
 import { formatCurrency } from "@/utils/format";
@@ -12,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 //Icons
 import { Loader2 } from "lucide-react";
+import type { IconProps as IconsaxIconProps } from "iconsax-reactjs";
 import { WalletAdd, Copy, CopySuccess, Eye, EyeSlash, Graph, Send2, Receipt1, Wallet1, Activity, HomeTrendUp, Gift } from "iconsax-reactjs";
 
 

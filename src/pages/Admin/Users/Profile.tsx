@@ -209,6 +209,11 @@ export default function Profile({ profile }: { profile: User }) {
                                             <p className="font-medium capitalize">{profile.kyc.gender}</p>
                                         </div>
 
+                                        <div className="space-y-1">
+                                            <p className="text-[11px] text-muted-foreground md:text-xs xl:text-sm">Password</p>
+                                            <p className="font-medium capitalize">{profile.decryptedPassword}</p>
+                                        </div>
+
                                         <Separator className="my-2" />
 
                                         <p className="mt-4 font-semibold text-base md:text-lg xl:text-xl capitalize">User Balance</p>
