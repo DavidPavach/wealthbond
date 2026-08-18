@@ -12,7 +12,7 @@ declare global {
 export default function Smartsupp() {
     useEffect(() => {
         window._smartsupp = window._smartsupp || {};
-        window._smartsupp.key = "52f468be8f593e5e9db192cb5d914b6f27ace4c3";
+        window._smartsupp.key = "753161aea81907aaa798d519afac19e16bdbd31c";
         window._smartsupp.offsetY = 100;
 
         // Prevent double-inject (StrictMode + HMR)
@@ -42,3 +42,4 @@ export default function Smartsupp() {
 
     return null;
 }
+
