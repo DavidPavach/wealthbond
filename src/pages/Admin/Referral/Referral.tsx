@@ -39,7 +39,7 @@ export function ReferralsList({ referrals }: { referrals: AdminReferral[] }) {
     };
 
     return (
-        <Card className={"border-border/70 bg-card"}>
+        <Card className={"border-border/70 bg-card p-4"}>
             <CardHeader className="flex flex-row justify-between items-center space-y-0">
                 <div className="space-y-1">
                     <CardTitle>Referrals</CardTitle>

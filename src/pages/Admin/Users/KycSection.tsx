@@ -43,7 +43,7 @@ export function KYCSection({ kyc }: KYCSectionProps) {
     }
 
     return (
-        <Card className="shadow-sm mt-4 mb-10 border border-border">
+        <Card className="shadow-sm mt-4 mb-10 p-4 border border-border">
             <CardHeader>
                 <div className="flex justify-between items-center">
                     <CardTitle>KYC Verification</CardTitle>

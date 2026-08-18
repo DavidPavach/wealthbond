@@ -15,7 +15,6 @@ import { Route as AuthRouteRouteImport } from './routes/_auth/route'
 import { Route as AdminRouteRouteImport } from './routes/_admin/route'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
 import { Route as HomeStrategyRouteImport } from './routes/_home/strategy'
-import { Route as HomeServicesRouteImport } from './routes/_home/services'
 import { Route as HomeLegalRouteImport } from './routes/_home/legal'
 import { Route as HomeInfrastructureRouteImport } from './routes/_home/infrastructure'
 import { Route as HomeContactRouteImport } from './routes/_home/contact'
@@ -31,6 +30,7 @@ import { Route as DashboardDiscoverRouteImport } from './routes/_dashboard/disco
 import { Route as DashboardDepositRouteImport } from './routes/_dashboard/deposit'
 import { Route as DashboardDashboardRouteImport } from './routes/_dashboard/dashboard'
 import { Route as DashboardCoinRouteImport } from './routes/_dashboard/coin'
+import { Route as AuthUnauthorizedRouteImport } from './routes/_auth/unauthorized'
 import { Route as AuthSuccessRouteImport } from './routes/_auth/success'
 import { Route as AuthSkipRouteImport } from './routes/_auth/skip'
 import { Route as AuthOperationsRouteImport } from './routes/_auth/operations'
@@ -44,7 +44,6 @@ import { Route as AdminStaffRouteImport } from './routes/_admin/staff'
 import { Route as AdminPlansRouteImport } from './routes/_admin/plans'
 import { Route as AdminNotificationsRouteImport } from './routes/_admin/notifications'
 import { Route as AdminInvestmentsRouteImport } from './routes/_admin/investments'
-import { Route as AdminDepositRequestsRouteImport } from './routes/_admin/depositRequests'
 import { Route as AdminAdminReferralRouteImport } from './routes/_admin/adminReferral'
 import { Route as AdminAdminProfileRouteImport } from './routes/_admin/adminProfile'
 
@@ -72,11 +71,6 @@ const HomeIndexRoute = HomeIndexRouteImport.update({
 const HomeStrategyRoute = HomeStrategyRouteImport.update({
   id: '/strategy',
   path: '/strategy',
-  getParentRoute: () => HomeRouteRoute,
-} as any)
-const HomeServicesRoute = HomeServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
   getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeLegalRoute = HomeLegalRouteImport.update({
@@ -154,6 +148,11 @@ const DashboardCoinRoute = DashboardCoinRouteImport.update({
   path: '/coin',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
+const AuthUnauthorizedRoute = AuthUnauthorizedRouteImport.update({
+  id: '/unauthorized',
+  path: '/unauthorized',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
 const AuthSuccessRoute = AuthSuccessRouteImport.update({
   id: '/success',
   path: '/success',
@@ -219,11 +218,6 @@ const AdminInvestmentsRoute = AdminInvestmentsRouteImport.update({
   path: '/investments',
   getParentRoute: () => AdminRouteRoute,
 } as any)
-const AdminDepositRequestsRoute = AdminDepositRequestsRouteImport.update({
-  id: '/depositRequests',
-  path: '/depositRequests',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
 const AdminAdminReferralRoute = AdminAdminReferralRouteImport.update({
   id: '/adminReferral',
   path: '/adminReferral',
@@ -238,7 +232,6 @@ const AdminAdminProfileRoute = AdminAdminProfileRouteImport.update({
 export interface FileRoutesByFullPath {
   '/adminProfile': typeof AdminAdminProfileRoute
   '/adminReferral': typeof AdminAdminReferralRoute
-  '/depositRequests': typeof AdminDepositRequestsRoute
   '/investments': typeof AdminInvestmentsRoute
   '/notifications': typeof AdminNotificationsRoute
   '/plans': typeof AdminPlansRoute
@@ -252,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/operations': typeof AuthOperationsRoute
   '/skip': typeof AuthSkipRoute
   '/success': typeof AuthSuccessRoute
+  '/unauthorized': typeof AuthUnauthorizedRoute
   '/coin': typeof DashboardCoinRoute
   '/dashboard': typeof DashboardDashboardRoute
   '/deposit': typeof DashboardDepositRoute
@@ -267,14 +261,12 @@ export interface FileRoutesByFullPath {
   '/contact': typeof HomeContactRoute
   '/infrastructure': typeof HomeInfrastructureRoute
   '/legal': typeof HomeLegalRoute
-  '/services': typeof HomeServicesRoute
   '/strategy': typeof HomeStrategyRoute
   '/': typeof HomeIndexRoute
 }
 export interface FileRoutesByTo {
   '/adminProfile': typeof AdminAdminProfileRoute
   '/adminReferral': typeof AdminAdminReferralRoute
-  '/depositRequests': typeof AdminDepositRequestsRoute
   '/investments': typeof AdminInvestmentsRoute
   '/notifications': typeof AdminNotificationsRoute
   '/plans': typeof AdminPlansRoute
@@ -288,6 +280,7 @@ export interface FileRoutesByTo {
   '/operations': typeof AuthOperationsRoute
   '/skip': typeof AuthSkipRoute
   '/success': typeof AuthSuccessRoute
+  '/unauthorized': typeof AuthUnauthorizedRoute
   '/coin': typeof DashboardCoinRoute
   '/dashboard': typeof DashboardDashboardRoute
   '/deposit': typeof DashboardDepositRoute
@@ -303,7 +296,6 @@ export interface FileRoutesByTo {
   '/contact': typeof HomeContactRoute
   '/infrastructure': typeof HomeInfrastructureRoute
   '/legal': typeof HomeLegalRoute
-  '/services': typeof HomeServicesRoute
   '/strategy': typeof HomeStrategyRoute
   '/': typeof HomeIndexRoute
 }
@@ -315,7 +307,6 @@ export interface FileRoutesById {
   '/_home': typeof HomeRouteRouteWithChildren
   '/_admin/adminProfile': typeof AdminAdminProfileRoute
   '/_admin/adminReferral': typeof AdminAdminReferralRoute
-  '/_admin/depositRequests': typeof AdminDepositRequestsRoute
   '/_admin/investments': typeof AdminInvestmentsRoute
   '/_admin/notifications': typeof AdminNotificationsRoute
   '/_admin/plans': typeof AdminPlansRoute
@@ -329,6 +320,7 @@ export interface FileRoutesById {
   '/_auth/operations': typeof AuthOperationsRoute
   '/_auth/skip': typeof AuthSkipRoute
   '/_auth/success': typeof AuthSuccessRoute
+  '/_auth/unauthorized': typeof AuthUnauthorizedRoute
   '/_dashboard/coin': typeof DashboardCoinRoute
   '/_dashboard/dashboard': typeof DashboardDashboardRoute
   '/_dashboard/deposit': typeof DashboardDepositRoute
@@ -344,7 +336,6 @@ export interface FileRoutesById {
   '/_home/contact': typeof HomeContactRoute
   '/_home/infrastructure': typeof HomeInfrastructureRoute
   '/_home/legal': typeof HomeLegalRoute
-  '/_home/services': typeof HomeServicesRoute
   '/_home/strategy': typeof HomeStrategyRoute
   '/_home/': typeof HomeIndexRoute
 }
@@ -353,7 +344,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/adminProfile'
     | '/adminReferral'
-    | '/depositRequests'
     | '/investments'
     | '/notifications'
     | '/plans'
@@ -367,6 +357,7 @@ export interface FileRouteTypes {
     | '/operations'
     | '/skip'
     | '/success'
+    | '/unauthorized'
     | '/coin'
     | '/dashboard'
     | '/deposit'
@@ -382,14 +373,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/infrastructure'
     | '/legal'
-    | '/services'
     | '/strategy'
     | '/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/adminProfile'
     | '/adminReferral'
-    | '/depositRequests'
     | '/investments'
     | '/notifications'
     | '/plans'
@@ -403,6 +392,7 @@ export interface FileRouteTypes {
     | '/operations'
     | '/skip'
     | '/success'
+    | '/unauthorized'
     | '/coin'
     | '/dashboard'
     | '/deposit'
@@ -418,7 +408,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/infrastructure'
     | '/legal'
-    | '/services'
     | '/strategy'
     | '/'
   id:
@@ -429,7 +418,6 @@ export interface FileRouteTypes {
     | '/_home'
     | '/_admin/adminProfile'
     | '/_admin/adminReferral'
-    | '/_admin/depositRequests'
     | '/_admin/investments'
     | '/_admin/notifications'
     | '/_admin/plans'
@@ -443,6 +431,7 @@ export interface FileRouteTypes {
     | '/_auth/operations'
     | '/_auth/skip'
     | '/_auth/success'
+    | '/_auth/unauthorized'
     | '/_dashboard/coin'
     | '/_dashboard/dashboard'
     | '/_dashboard/deposit'
@@ -458,7 +447,6 @@ export interface FileRouteTypes {
     | '/_home/contact'
     | '/_home/infrastructure'
     | '/_home/legal'
-    | '/_home/services'
     | '/_home/strategy'
     | '/_home/'
   fileRoutesById: FileRoutesById
@@ -512,13 +500,6 @@ declare module '@tanstack/react-router' {
       path: '/strategy'
       fullPath: '/strategy'
       preLoaderRoute: typeof HomeStrategyRouteImport
-      parentRoute: typeof HomeRouteRoute
-    }
-    '/_home/services': {
-      id: '/_home/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof HomeServicesRouteImport
       parentRoute: typeof HomeRouteRoute
     }
     '/_home/legal': {
@@ -626,6 +607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardCoinRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/_auth/unauthorized': {
+      id: '/_auth/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof AuthUnauthorizedRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
     '/_auth/success': {
       id: '/_auth/success'
       path: '/success'
@@ -717,13 +705,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminInvestmentsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
-    '/_admin/depositRequests': {
-      id: '/_admin/depositRequests'
-      path: '/depositRequests'
-      fullPath: '/depositRequests'
-      preLoaderRoute: typeof AdminDepositRequestsRouteImport
-      parentRoute: typeof AdminRouteRoute
-    }
     '/_admin/adminReferral': {
       id: '/_admin/adminReferral'
       path: '/adminReferral'
@@ -744,7 +725,6 @@ declare module '@tanstack/react-router' {
 interface AdminRouteRouteChildren {
   AdminAdminProfileRoute: typeof AdminAdminProfileRoute
   AdminAdminReferralRoute: typeof AdminAdminReferralRoute
-  AdminDepositRequestsRoute: typeof AdminDepositRequestsRoute
   AdminInvestmentsRoute: typeof AdminInvestmentsRoute
   AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminPlansRoute: typeof AdminPlansRoute
@@ -756,7 +736,6 @@ interface AdminRouteRouteChildren {
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminAdminProfileRoute: AdminAdminProfileRoute,
   AdminAdminReferralRoute: AdminAdminReferralRoute,
-  AdminDepositRequestsRoute: AdminDepositRequestsRoute,
   AdminInvestmentsRoute: AdminInvestmentsRoute,
   AdminNotificationsRoute: AdminNotificationsRoute,
   AdminPlansRoute: AdminPlansRoute,
@@ -777,6 +756,7 @@ interface AuthRouteRouteChildren {
   AuthOperationsRoute: typeof AuthOperationsRoute
   AuthSkipRoute: typeof AuthSkipRoute
   AuthSuccessRoute: typeof AuthSuccessRoute
+  AuthUnauthorizedRoute: typeof AuthUnauthorizedRoute
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
@@ -787,6 +767,7 @@ const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthOperationsRoute: AuthOperationsRoute,
   AuthSkipRoute: AuthSkipRoute,
   AuthSuccessRoute: AuthSuccessRoute,
+  AuthUnauthorizedRoute: AuthUnauthorizedRoute,
 }
 
 const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
@@ -830,7 +811,6 @@ interface HomeRouteRouteChildren {
   HomeContactRoute: typeof HomeContactRoute
   HomeInfrastructureRoute: typeof HomeInfrastructureRoute
   HomeLegalRoute: typeof HomeLegalRoute
-  HomeServicesRoute: typeof HomeServicesRoute
   HomeStrategyRoute: typeof HomeStrategyRoute
   HomeIndexRoute: typeof HomeIndexRoute
 }
@@ -840,7 +820,6 @@ const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomeContactRoute: HomeContactRoute,
   HomeInfrastructureRoute: HomeInfrastructureRoute,
   HomeLegalRoute: HomeLegalRoute,
-  HomeServicesRoute: HomeServicesRoute,
   HomeStrategyRoute: HomeStrategyRoute,
   HomeIndexRoute: HomeIndexRoute,
 }

@@ -1,9 +1,18 @@
+import { Navigate } from "@tanstack/react-router";
+
 // Component
 import { BottomNav, SideNav } from "@/components/AdminNav";
 import AdminHeader from "@/components/AdminHeader";
 
+// Utils
+import { isAdmin } from "@/lib/token";
+
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
 
+    if (!isAdmin()) {
+        <Navigate to="/unauthorized" />;
+    }
+    
     return (
         <main className="flex flex-col">
             <section className="flex">

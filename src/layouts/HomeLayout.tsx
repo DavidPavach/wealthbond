@@ -6,17 +6,18 @@ import Footer from "@/components/Footer";
 export default function Layout({ children }: { children: React.ReactNode }) {
 
     return (
-        <div>
+        <main>
+
             {/* Navbar */}
             <Navbar />
 
             {/* Page Content */}
-            <main>
+            <section>
                 {children}
-            </main>
+            </section>
 
             {/* Footer */}
             <Footer />
-        </div>
+        </main>
     );
 }

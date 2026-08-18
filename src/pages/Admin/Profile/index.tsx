@@ -56,7 +56,7 @@ const Index = () => {
             </header>
 
             <Card className="overflow-hidden">
-                <div className="flex items-center gap-2 p-5 pt-0 border-border border-b">
+                <div className="flex items-center gap-2 p-4 border-border border-b">
                     <SecurityUser className="size-6" />
                     <h2 className="font-semibold text-lg">Account Information</h2>
                 </div>

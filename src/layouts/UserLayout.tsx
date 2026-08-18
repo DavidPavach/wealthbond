@@ -5,6 +5,7 @@ import { getId } from "@/lib/token";
 //Component
 import { BottomNav, SideNav } from "@/components/Nav";
 import Header from "@/components/Header";
+import WhatsApp from "@/components/WhatsApp";
 
 const UserLayout = ({ children }: { children: React.ReactNode }) => {
 
@@ -14,6 +15,7 @@ const UserLayout = ({ children }: { children: React.ReactNode }) => {
 
     return (
         <main className="flex flex-col">
+            <WhatsApp />
             <section className="mb-10 lg:mb-0">
                 <SideNav />
                 <main className="mainWidth">

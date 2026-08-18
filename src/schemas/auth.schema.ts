@@ -11,15 +11,4 @@ export const authSchema = z.object({
     .min(8, { message: "Password too short - should be 8 Chars minimum" }),
 });
 
-export const authAdminSchema = z.object({
-  email: z
-    .email({ error: "Email is required" })
-    .trim(),
-
-  password: z.string()
-    .nonempty({ message: "This field is required" })
-    .min(8, { message: "Password too short - should be 8 Chars minimum" }),
-});
-
 export type AuthInput = z.infer<typeof authSchema>;
-export type AuthAdminInput = z.infer<typeof authAdminSchema>;

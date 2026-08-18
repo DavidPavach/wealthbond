@@ -60,7 +60,6 @@ export default function Profile({ profile }: { profile: User }) {
         gender: profile.kyc.gender as "male" | "female" | "other",
         phoneNumber: profile.phoneNumber,
         password: '',
-        byPass: profile.byPass,
         isVerified: profile.isVerified,
         isSuspended: profile.isSuspended,
     });
@@ -143,8 +142,8 @@ export default function Profile({ profile }: { profile: User }) {
 
     return (
         <section>
-            <Card className="bg-card border-border text-card-foreground">
-                <CardHeader className="flex md:flex-row flex-col md:justify-between md:items-center gap-3 px-4">
+            <Card className="bg-card p-4 border-border text-card-foreground">
+                <CardHeader className="flex md:flex-row flex-col md:justify-between md:items-center gap-3">
                     <div className="flex items-center gap-3">
                         <Avatar className="border border-border size-12">
                             <AvatarImage src={profile.profilePicture || undefined} alt={profile.username || "User"} />
@@ -165,7 +164,7 @@ export default function Profile({ profile }: { profile: User }) {
                     </p>
                 </CardHeader>
 
-                <CardContent className="px-4 pt-0">
+                <CardContent>
                     <Tabs defaultValue="profile" className="w-full">
                         <TabsList className="justify-start bg-muted/30 w-full">
                             <TabsTrigger value="profile" className="data-[state=active]:text-primary">
@@ -180,12 +179,12 @@ export default function Profile({ profile }: { profile: User }) {
                         <TabsContent value="profile" className="mt-4">
                             <div className="gap-4 grid md:grid-cols-12">
                                 {/* Left: Read-only quick facts */}
-                                <Card className="md:col-span-4 bg-background border-border">
-                                    <CardHeader className="px-4">
+                                <Card className="md:col-span-4 bg-background p-4 border-border">
+                                    <CardHeader>
                                         <CardTitle className="text-base md:text-lg xl:text-xl">Account</CardTitle>
                                         <CardDescription className="smallText">Current flags & essentials</CardDescription>
                                     </CardHeader>
-                                    <CardContent className="space-y-3 px-4">
+                                    <CardContent className="space-y-3">
                                         <div className="flex justify-between items-center gap-3">
                                             <span className="text-muted-foreground">Verified</span>
                                             <span className={profile.isVerified ? "text-primary" : "text-muted-foreground"}>
@@ -196,12 +195,6 @@ export default function Profile({ profile }: { profile: User }) {
                                             <span className="text-muted-foreground">Suspended</span>
                                             <span className={profile.isSuspended ? "text-destructive" : "text-muted-foreground"}>
                                                 {profile.isSuspended ? "Yes" : "No"}
-                                            </span>
-                                        </div>
-                                        <div className="flex justify-between items-center gap-3">
-                                            <span className="text-muted-foreground">ByPass</span>
-                                            <span className={profile.byPass ? "text-primary" : "text-muted-foreground"}>
-                                                {profile.byPass ? "On" : "Off"}
                                             </span>
                                         </div>
 
@@ -266,13 +259,13 @@ export default function Profile({ profile }: { profile: User }) {
                                 </Card>
 
                                 {/* Right: Update form */}
-                                <Card className="md:col-span-8 bg-background border-border">
-                                    <CardHeader className="px-4">
+                                <Card className="md:col-span-8 bg-background p-4 border-border">
+                                    <CardHeader>
                                         <CardTitle className="text-base md:text-lg xl:text-xl">KYC and Profile Update</CardTitle>
                                         <CardDescription className="smallText">View User KYC and Edit user details.</CardDescription>
                                     </CardHeader>
 
-                                    <CardContent className="space-y-4 px-4">
+                                    <CardContent className="space-y-4">
                                         <KYCSection kyc={profile.kyc} />
                                         <div className="gap-4 grid md:grid-cols-2">
                                             <div className="space-y-2">
@@ -323,16 +316,6 @@ export default function Profile({ profile }: { profile: User }) {
                                         <div className="gap-4 grid md:grid-cols-3">
                                             <div className="flex justify-between items-center bg-card p-3 border border-border rounded-2xl">
                                                 <div>
-                                                    <p className="font-medium smallText">ByPass</p>
-                                                    <p className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs">Allow bypass rules</p>
-                                                </div>
-                                                <Switch checked={userDetails.byPass}
-                                                    onCheckedChange={(v) => setUserDetails((p) => ({ ...p, byPass: v }))}
-                                                />
-                                            </div>
-
-                                            <div className="flex justify-between items-center bg-card p-3 border border-border rounded-2xl">
-                                                <div>
                                                     <p className="font-medium smallText">Verified</p>
                                                     <p className="text-[10px] text-muted-foreground md:text-[11px] xl:text-xs">Mark user as verified</p>
                                                 </div>
@@ -362,13 +345,13 @@ export default function Profile({ profile }: { profile: User }) {
 
                         {/* NEW TRANSACTION TAB */}
                         <TabsContent value="transaction" className="mt-4">
-                            <Card className="bg-background border-border">
-                                <CardHeader className="px-4">
+                            <Card className="bg-background p-4 border-border">
+                                <CardHeader>
                                     <CardTitle className="text-base md:text-lg xl:text-xl">Create Transaction</CardTitle>
                                     <CardDescription className="smallText">Start a new transaction for this user.</CardDescription>
                                 </CardHeader>
 
-                                <CardContent className="space-y-4 px-4">
+                                <CardContent className="space-y-4">
                                     <div className="gap-4 grid md:grid-cols-2">
                                         <div className="space-y-2">
                                             <Label>Transaction Type</Label>

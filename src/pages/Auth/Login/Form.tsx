@@ -22,6 +22,7 @@ import { Eye, EyeClosed, Loader } from "lucide-react";
 export default function Form() {
 
     const [show, setShow] = useState<boolean>(false);
+    const [rememberMe, setRememberMe] = useState<boolean>(false);
     const navigate = useNavigate();
     const parser = new UAParser();
 
@@ -34,6 +35,8 @@ export default function Form() {
     const values = watch();
 
     const toggleShow = () => setShow((prev) => !prev);
+    const toggleRememberMe = () => setRememberMe((prev) => !prev);
+
     const result = parser.getResult();
 
     const device = {
@@ -49,7 +52,7 @@ export default function Form() {
 
         const formData = { ...data, device }
 
-        authUser.mutate(formData, {
+        authUser.mutate({ ...formData, rememberMe }, {
             onSuccess: (response) => {
                 setId(response.data.id)
                 toast.success(response.data.message || "Your account was authenticated successfully!");
@@ -62,7 +65,6 @@ export default function Form() {
                 toast.error(message);
             },
         });
-        reset()
     }
 
     return (
@@ -94,6 +96,25 @@ export default function Form() {
                         }
                     </div>
                 </div>
+
+                <label htmlFor="agreement" className="group flex items-center gap-x-3 cursor-pointer">
+                    <button type="button" onClick={toggleRememberMe}
+                        className={`mt-0.5 size-5 rounded-sm border-2 flex items-center justify-center shrink-0 cursor-pointer transition-all 
+                                ${rememberMe ? "bg-primary border-primary" : "border-border group-hover:border-primary/50"}`}>
+                        {rememberMe && (
+                            <svg className="size-3 text-primary-foreground" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
+                                <title>rememberMe</title>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        )}
+                    </button>
+                    <p onClick={toggleRememberMe}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRememberMe(); }
+                        }} className="mt-1 text-[11px] text-muted-foreground md:text-xs xl:text-sm leading-relaxed">
+                        Remember Me
+                    </p>
+                </label>
 
                 <Button type="submit" disabled={authUser.isPending} className="bg-primary hover:bg-accent py-3 w-full font-semibold text-primary-foreground uppercase duration-300 hover:text-accent-foreground">
                     {authUser.isPending ? <span className="flex items-center gap-x-1"><Loader className="size-4 md:size-5 xl:size-6 animate-spin" /> Signing In...</span> : "Sign In"}

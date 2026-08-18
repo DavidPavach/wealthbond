@@ -155,7 +155,7 @@ const Form = () => {
                             <SelectValue placeholder="Select subtype" className="capitalize" />
                         </SelectTrigger>
                         <SelectContent>
-                            {["deposit_request", "deposit", "kyc", "withdrawal", "referral", "profile", "roi", "investment", "penalty", "bonus"].map(
+                            {["deposit", "kyc", "withdrawal", "referral", "profile", "roi", "investment", "penalty", "bonus"].map(
                                 (s) => (
                                     <SelectItem key={s} value={s} className="uppercase">
                                         {s}

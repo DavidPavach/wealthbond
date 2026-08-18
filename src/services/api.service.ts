@@ -5,10 +5,10 @@ const axiosInstance = getAxiosInstance();
 
 // Presigned URL
 export const fetchPresignedUrl = async (data: PresignedPayload[]) => {
-	const response = await axiosInstance.post("general/presigned", {
-		items: data,
-	});
-	return response.data;
+    const response = await axiosInstance.post("general/presigned", {
+        items: data,
+    });
+    return response.data;
 };
 
 // Create a User
@@ -157,8 +157,8 @@ export const getUserReferralFn = async () => {
 
 // Log Out
 export const logout = async () => {
-	const response = await axiosInstance.post(`auth/logout`);
-	return response.data;
+    const response = await axiosInstance.post(`auth/logout`);
+    return response.data;
 };
 
 
@@ -167,8 +167,8 @@ export const logout = async () => {
 
 
 // Admin Authentication
-export const authAdminFn = async (data: { email: string, password: string }) => {
-    const response = await axiosInstance.post(`auth/adminLogin`, data);
+export const authAdminFn = async (data: AuthAdmin) => {
+    const response = await axiosInstance.post(`auth/adminLogin`, { ...data, device: {} });
     return response.data;
 }
 
@@ -228,13 +228,13 @@ export const adminGetPlansFn = async () => {
 
 // Update Plan
 export const adminUpdatePlanFn = async (data: EditPlanPayload) => {
-    const response = await axiosInstance.patch(`plans/update`, data);
+    const response = await axiosInstance.patch(`plans/update`, {...data, roi: parseFloat(data.roi)});
     return response.data;
 }
 
 // Create Plan
 export const adminCreatePlanFn = async (data: Omit<EditPlanPayload, "planId">) => {
-    const response = await axiosInstance.post(`plans/create`, data);
+    const response = await axiosInstance.post(`plans/create`, {...data, roi: parseFloat(data.roi)});
     return response.data;
 }
 

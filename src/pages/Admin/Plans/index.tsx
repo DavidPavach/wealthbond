@@ -39,9 +39,9 @@ const Index = () => {
     return (
         <main>
             <section className="flex justify-between items-center">
-                <header className="my-5 text-center">
-                    <h1 className="font-bold text-2xl md:text-3xl">Plans Management</h1>
-                    <p className="mt-1 text-[11px] text-muted-foreground md:text-xs xl:text-sm">
+                <header className="my-5">
+                    <h1 className="font-bold text-xl md:text-2xl xl:text-3xl">Plans Management</h1>
+                    <p className="text-muted-foreground smallText">
                         Manage and Track Your User's Plans.
                     </p>
                 </header>

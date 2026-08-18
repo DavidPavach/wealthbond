@@ -73,8 +73,8 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
 
     return (
         <section>
-            <Card className="bg-card border-border text-card-foreground">
-                <CardHeader className="space-y-2 px-4">
+            <Card className="bg-card p-4 border-border text-card-foreground">
+                <CardHeader className="space-y-2">
                     <div className="flex md:flex-row flex-col md:justify-between md:items-center gap-2">
                         <div className="min-w-0">
                             <CardTitle className="text-base md:text-lg xl:text-xl">Investments</CardTitle>
@@ -88,7 +88,7 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
                     </div>
                 </CardHeader>
 
-                <CardContent className="px-4 pt-0">
+                <CardContent>
                     {filtered.length === 0 ? (
                         <div className="bg-background p-8 border border-border border-dashed rounded-2xl text-[11px] text-destructive md:text-xs xl:text-sm text-center">
                             No investments found.
@@ -100,8 +100,8 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
                                 const isCancelled = inv.status.toLowerCase() === "cancelled";
 
                                 return (
-                                    <Card key={inv._id} className="bg-background border-border">
-                                        <CardHeader className="px-4 pb-3">
+                                    <Card key={inv._id} className="bg-background p-4 border-border">
+                                        <CardHeader className="pb-3">
                                             <div className="flex justify-between items-start gap-3">
                                                 <div className="min-w-0">
                                                     <div className="flex flex-wrap items-center gap-2">
@@ -145,7 +145,7 @@ export default function IntsList({ investments }: { investments: AdminInts[] }) 
                                             </div>
                                         </CardHeader>
 
-                                        <CardContent className="pt-0">
+                                        <CardContent>
                                             <div className="bg-card p-3 border border-border rounded-2xl">
                                                 <div className="flex items-center gap-3">
                                                     <Avatar className="border border-border size-10">

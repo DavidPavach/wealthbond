@@ -44,12 +44,11 @@ declare type TxPayload = {
 declare type Plans = {
   _id: string;
   title: string;
-  type: "land" | "cryptocurrency";
+  description: string;
   minValue: number;
   maxValue: number;
   roi: number;
   durationDays: number;
-  maxExecutions: number;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -57,12 +56,11 @@ declare type Plans = {
 declare type EditPlanPayload = {
   planId: string;
   title: string;
-  type: string;
+  description: string;
   minValue: number;
   maxValue: number;
-  roi: number;
+  roi: string;
   durationDays: number;
-  maxExecutions: number;
 };
 
 

@@ -1,8 +1,11 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "react-fox-toast";
 
 // Icons
 import { Profile2User, ArrangeVertical, Logout, SecurityUser, Notification1, UserTag, BitcoinRefresh, ReceiptText } from "iconsax-reactjs";
+import { logout } from "@/services/api.service";
+import { removeCookie } from "@/lib/token";
 
 const NAV_LINKS = [
     { href: "/transactions", icon: ArrangeVertical, label: "Transactions" },
@@ -27,6 +30,15 @@ const BOTTOM_NAV_LINKS = [
 export const SideNav = () => {
 
     const location = useLocation();
+    const navigate = useNavigate();
+
+    // Function
+    const handleLogOut = async () => {
+        toast.info("Logging you out...")
+        await logout();
+        removeCookie("expert")
+        setTimeout(() => navigate({ to: "/operations" }), 1000)
+    }
 
     return (
         <main className="hidden lg:block fixed bg-background border-border border-r lg:w-[20rem] h-dvh text-foreground">
@@ -47,12 +59,10 @@ export const SideNav = () => {
                 })}
             </div>
             <div className="bottom-4 left-4 absolute w-full">
-                <Link to="/logout" activeProps={{ className: "bg-primary text-black font-semibold rounded-[3rem]" }}>
-                    <motion.button className={`flex items-center gap-x-2 w-[90%] px-4 py-2.5 rounded-[3rem] cursor-pointer transition-all duration-300 hover:bg-primary/30`}>
-                        <Logout className="size-6" />
-                        <p>Logout</p>
-                    </motion.button>
-                </Link>
+                <motion.button onClick={handleLogOut} className={`flex items-center gap-x-2 w-[90%] px-4 py-2.5 rounded-[3rem] cursor-pointer transition-all duration-300 hover:bg-primary/30`}>
+                    <Logout className="size-6" />
+                    <p>Logout</p>
+                </motion.button>
             </div>
         </main>
     );
@@ -76,7 +86,7 @@ const NavItem = ({ href, icon: Icon, label }: NavItem) => {
                 )}
 
                 {/* Icon */}
-                <motion.div layout className={`relative z-10 rounded-full p-2 ${isActive ? "text-primary-foreground" : "text-foreground hover:text-primary" }`} whileTap={{ scale: 0.9 }}>
+                <motion.div layout className={`relative z-10 rounded-full p-2 ${isActive ? "text-primary-foreground" : "text-foreground hover:text-primary"}`} whileTap={{ scale: 0.9 }}>
                     <Icon size="24" variant="Bold" />
                 </motion.div>
 

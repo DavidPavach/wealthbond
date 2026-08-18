@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -6,7 +7,7 @@ import { useNavigate } from "@tanstack/react-router";
 
 // Hooks, Schemas and Utils
 import { useAdminAuth } from "@/services/mutations.service";
-import { authAdminSchema, type AuthAdminInput } from "@/schemas/auth.schema";
+import { authSchema, type AuthInput } from "@/schemas/auth.schema";
 
 // Components
 import { Input } from "@/components/ui/input";
@@ -16,25 +17,33 @@ import ErrorText from "@/components/ErrorText";
 
 // Icons
 import { Lock, Loader } from "lucide-react";
+import { adminCookie, setCookie } from "@/lib/token";
 
 export default function Index() {
 
+    const [showPw, setShowPw] = useState<boolean>(false);
+    const [rememberMe, setRememberMe] = useState<boolean>(false);
     const navigate = useNavigate();
 
     // Data validation with Zod and React Hook Form
-    const { register, handleSubmit, reset, formState: { errors } } = useForm<AuthAdminInput>({
-        resolver: zodResolver(authAdminSchema),
+    const { register, handleSubmit, reset, formState: { errors } } = useForm<AuthInput>({
+        resolver: zodResolver(authSchema),
         reValidateMode: "onBlur"
     });
 
-    const authAdmin = useAdminAuth();
-    const onSubmit: SubmitHandler<AuthAdminInput> = async (data) => {
+    // Functions
+    const toggleRememberMe = () => setRememberMe((prev) => !prev);
 
-        authAdmin.mutate(data, {
-            onSuccess: (response) => {
-                toast.success(response.data.message || "Your account was authenticated successfully!");
-                navigate({ to: '/transactions' });
+    const authAdmin = useAdminAuth();
+    const onSubmit: SubmitHandler<AuthInput> = async (data) => {
+
+        const formDate = { ...data, rememberMe }
+        authAdmin.mutate(formDate, {
+            onSuccess: () => {
                 reset();
+                toast.success("Authentication Successful");
+                setCookie("expert", adminCookie, rememberMe ? 7 : 1);
+                navigate({ to: '/transactions' });
             },
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             onError: (error: any) => {
@@ -66,15 +75,40 @@ export default function Index() {
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                     <div className="space-y-2">
                         <Label>Email</Label>
-                        <Input type="email" disabled={authAdmin.isPending} placeholder="admin@company.com" {...register("email")} />
-                        {errors.email && <ErrorText message={errors.email.message} />}
+                        <Input type="email" disabled={authAdmin.isPending} placeholder="admin@company.com" {...register("identifier")} />
+                        {errors.identifier && <ErrorText message={errors.identifier.message} />}
                     </div>
 
                     <div className="space-y-2">
                         <Label>Password</Label>
-                        <Input type="password" disabled={authAdmin.isPending} placeholder="••••••••" {...register("password")} />
-                        {errors.password && <ErrorText message={errors.password.message} />}
+                        <div className="relative">
+                            <Input type={showPw ? "text" : "password"} disabled={authAdmin.isPending} placeholder="••••••••" {...register("password")} />
+                            {errors.password && <ErrorText message={errors.password.message} />}
+                            <button type="button" onClick={() => setShowPw((v) => !v)}
+                                className="top-1/2 right-3 absolute text-[10px] text-muted-foreground md:text-[11px] hover:text-foreground xl:text-xs transition-colors -translate-y-1/2 cursor-pointer">
+                                {showPw ? "Hide" : "Show"}
+                            </button>
+                        </div>
                     </div>
+
+                    <label htmlFor="agreement" className="group flex items-center gap-x-3 cursor-pointer">
+                        <button type="button" onClick={toggleRememberMe}
+                            className={`mt-0.5 size-5 rounded-sm border-2 flex items-center justify-center shrink-0 cursor-pointer transition-all 
+                                ${rememberMe ? "bg-primary border-primary" : "border-border group-hover:border-primary/50"}`}>
+                            {rememberMe && (
+                                <svg className="size-3 text-primary-foreground" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
+                                    <title>rememberMe</title>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            )}
+                        </button>
+                        <p onClick={toggleRememberMe}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRememberMe(); }
+                            }} className="mt-1 text-[11px] text-muted-foreground md:text-xs xl:text-sm leading-relaxed">
+                            Remember Me
+                        </p>
+                    </label>
 
                     <Button type="submit" disabled={authAdmin.isPending} className="w-full">
                         {authAdmin.isPending ? <Loader className="size-5 md:size-6 xl:size-7 animate-spin" /> : "Sign In"}

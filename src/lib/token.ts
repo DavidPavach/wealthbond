@@ -24,3 +24,30 @@ export const getId = () => {
 export const deleteId = () => {
   Cookies.remove("trd.ast")
 }
+
+// Set Cookie
+export const setCookie = (name: string, value: string, days?: number) => {
+  Cookies.set(name, value, {
+    expires: days,
+    sameSite: "lax",
+  });
+};
+
+// Get Cookie
+export const getCookie = (name: string) => {
+  return Cookies.get(name);
+};
+
+// Remove Cookie
+export const removeCookie = (name: string) => {
+  Cookies.remove(name);
+};
+
+// Constants
+export const adminCookie = "7fKq9zT_vL2xP0a";
+
+// Check Admin
+export const isAdmin = (): boolean => {
+  const cookieValue = getCookie("expert");
+  return cookieValue === adminCookie;
+};

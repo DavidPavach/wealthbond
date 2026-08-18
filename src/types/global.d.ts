@@ -10,14 +10,15 @@ declare type UserCreation = {
 
 // Authenticate User
 declare type UserAuth = {
-    identifier: string,
-    password: string,
+    identifier: string;
+    password: string;
     device: {
         ua: string | undefined,
         type: string | undefined,
         os: string | undefined,
         browser: string | undefined
-    }
+    };
+    rememberMe: boolean;
 }
 
 // Presigned Url
@@ -66,19 +67,11 @@ declare type NewsArticle = {
 
 // Administration
 
-
-// Admin Deposit Request
-declare type AdminDepositRequest = DepositRequest & {
-    user: UserBrief;
-}
-
-declare type EditDepositRequest = {
-    depositId: string;
-    status?: string;
-    details?: {
-        role: string,
-        message: string
-    },
+// Auth Admin
+declare type AuthAdmin = {
+    identifier: string; 
+    password: string;
+    rememberMe: boolean;
 }
 
 // Admin Users
@@ -98,7 +91,6 @@ declare type KYC = {
 
 declare type User = {
     accountId: string;
-    byPass: boolean;
     country: string;
     createdAt: Date;
     email: string;
@@ -131,7 +123,6 @@ declare type UpdateUserPayload = {
     gender: "male" | "female" | "other";
     phoneNumber: string;
     password: string;
-    byPass: boolean;
     isVerified: boolean;
     isSuspended: boolean;
 };

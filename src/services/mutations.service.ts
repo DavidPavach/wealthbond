@@ -164,7 +164,7 @@ export function useUpdateUserProfile() {
 export function useAdminAuth() {
 
     return useMutation({
-        mutationFn: (data: { email: string, password: string }) => API.authAdminFn(data),
+        mutationFn: (data: AuthAdmin) => API.authAdminFn(data),
         onError: (error) => {
             console.error("Admin authentication:", error);
         }

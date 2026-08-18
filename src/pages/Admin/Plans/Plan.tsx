@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import {
     AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader,
@@ -21,6 +20,7 @@ import {
 // Icons
 import { Loader } from "lucide-react";
 import { Trash } from "iconsax-reactjs";
+import { cn } from "@/lib/utils";
 
 
 
@@ -36,7 +36,6 @@ export default function PlanEditor({ plans }: { plans: Plans[] }) {
         return plans.filter((p) => {
             return (
                 p.title.toLowerCase().includes(q) ||
-                p.type.toLowerCase().includes(q) ||
                 p._id.toLowerCase().includes(q)
             );
         });
@@ -87,13 +86,13 @@ export default function PlanEditor({ plans }: { plans: Plans[] }) {
 
     return (
         <section className="md:mb-20 lg:mb-0 w-full">
-            <Card className="bg-card border-border text-card-foreground">
-                <CardHeader className="space-y-2 px-4">
+            <Card className="bg-card p-4 border-border text-card-foreground">
+                <CardHeader className="space-y-2">
                     <div className="flex md:flex-row flex-col md:justify-between md:items-center gap-2">
                         <div className="min-w-0">
                             <CardTitle className="text-sm md:text-base xl:text-lg">Plans</CardTitle>
                             <CardDescription className="smallText">
-                                Edit title, type, limits, ROI, duration and max executions.
+                                Edit title, type, limits, ROI, and duration.
                             </CardDescription>
                         </div>
 
@@ -104,75 +103,135 @@ export default function PlanEditor({ plans }: { plans: Plans[] }) {
                     </div>
                 </CardHeader>
 
-                <CardContent className="px-4 pt-0">
-                    <div className="gap-3 grid md:grid-cols-2">
+                <CardContent>
+                    <div className="gap-4 grid md:grid-cols-2">
                         {filtered.map((p) => (
-                            <Card key={p._id} className="bg-background border-border">
-                                <CardHeader className="pb-3">
-                                    <div className="flex justify-between items-start gap-3">
-                                        <div className="min-w-0">
-                                            <CardTitle className="text-sm md:text-base truncate capitalize">{p.title}</CardTitle>
-                                            <CardDescription className="flex flex-wrap items-center gap-2 mt-1">
-                                                <Badge variant="secondary" className="capitalize">
-                                                    {p.type}
-                                                </Badge>
-                                                <span className="text-muted-foreground text-xs">ROI: {p.roi}%</span>
-                                                <span className="text-muted-foreground text-xs">•</span>
-                                                <span className="text-muted-foreground text-xs">{p.durationDays} days</span>
-                                                <span className="text-muted-foreground text-xs">•</span>
-                                                <span className="text-muted-foreground text-xs">Exec: {p.maxExecutions}</span>
+                            <Card key={p._id} className="bg-background border-border overflow-hidden">
+                                <CardHeader className="space-y-4 p-4 pb-3">
+                                    {/* Header */}
+                                    <div className="flex justify-between items-start gap-4">
+                                        <div className="space-y-1.5 min-w-0">
+                                            <CardTitle className="font-semibold text-sm md:text-base truncate capitalize">
+                                                {p.title}
+                                            </CardTitle>
+
+                                            <CardDescription className="text-xs md:text-sm line-clamp-2 leading-relaxed">
+                                                {p.description || "No description provided"}
                                             </CardDescription>
                                         </div>
 
-                                        <div className="flex flex-col gap-y-2">
-                                            <Button type="button" onClick={() => setActive(p)} className="bg-primary py-1 text-primary-foreground">
+                                        {/* Actions */}
+                                        <div className="flex items-center gap-1.5 shrink-0">
+                                            <Button type="button" variant="outline" size="sm" onClick={() => setActive(p)} className="px-3 h-8">
                                                 Edit
                                             </Button>
+
                                             <AlertDialog>
                                                 <AlertDialogTrigger asChild>
-                                                    <Button variant="destructive" className="py-1 w-full">
-                                                        {deletePlan.isPending ?
-                                                            <Loader className="size-4 animate-spin" /> :
-                                                            <>Delete <Trash className="inline size-4" /></>
-                                                        }
+                                                    <Button type="button" variant="destructive" size="icon" className="size-8" aria-label={`Delete ${p.title}`} disabled={deletePlan.isPending}>
+                                                        {deletePlan.isPending ? (
+                                                            <Loader className="size-4 animate-spin" />
+                                                        ) : (
+                                                            <Trash className="size-4" />
+                                                        )}
                                                     </Button>
                                                 </AlertDialogTrigger>
 
                                                 <AlertDialogContent>
                                                     <AlertDialogHeader>
-                                                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                                        <AlertDialogTitle>
+                                                            Delete investment plan?
+                                                        </AlertDialogTitle>
                                                         <AlertDialogDescription>
-                                                            This action cannot be undone. This will permanently delete the Plan.
+                                                            This action cannot be undone. This will
+                                                            permanently delete{" "}
+                                                            <span className="font-medium capitalize">
+                                                                {p.title}
+                                                            </span>
+                                                            .
                                                         </AlertDialogDescription>
                                                     </AlertDialogHeader>
 
                                                     <AlertDialogFooter>
-                                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                                        <AlertDialogAction onClick={() => handleDelete(p._id)}>
-                                                            Continue
+                                                        <AlertDialogCancel>
+                                                            Cancel
+                                                        </AlertDialogCancel>
+                                                        <AlertDialogAction onClick={() => handleDelete(p._id)} className="bg-destructive hover:bg-destructive/90">
+                                                            Delete plan
                                                         </AlertDialogAction>
                                                     </AlertDialogFooter>
                                                 </AlertDialogContent>
                                             </AlertDialog>
                                         </div>
                                     </div>
+
+                                    {/* Plan metrics */}
+                                    <div className="gap-2 grid grid-cols-2 sm:grid-cols-3">
+                                        <div className="bg-muted/40 p-2.5 border border-border/60 rounded-lg">
+                                            <p className="text-[11px] text-muted-foreground">
+                                                ROI
+                                            </p>
+                                            <p className="mt-0.5 font-semibold text-sm">
+                                                {p.roi}%
+                                            </p>
+                                        </div>
+
+                                        <div className="bg-muted/40 p-2.5 border border-border/60 rounded-lg">
+                                            <p className="text-[11px] text-muted-foreground">
+                                                Duration
+                                            </p>
+                                            <p className="mt-0.5 font-semibold text-sm">
+                                                {p.durationDays} days
+                                            </p>
+                                        </div>
+
+                                        <div className="col-span-2 sm:col-span-1 bg-muted/40 p-2.5 border border-border/60 rounded-lg">
+                                            <p className="text-[11px] text-muted-foreground">
+                                                Range
+                                            </p>
+                                            <p className="mt-0.5 font-semibold text-sm truncate">
+                                                {formatCurrency(p.minValue)} –{" "}
+                                                {formatCurrency(p.maxValue)}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </CardHeader>
 
-                                <CardContent className="pt-0">
-                                    <div className="bg-card p-3 border border-border rounded-2xl">
-                                        <div className="flex justify-between items-center gap-3 text-sm">
-                                            <span className="text-muted-foreground">Min</span>
-                                            <span className="font-semibold">{formatCurrency(p.minValue)}</span>
-                                        </div>
-                                        <div className="flex justify-between items-center gap-3 mt-2 text-sm">
-                                            <span className="text-muted-foreground">Max</span>
-                                            <span className="font-semibold">{formatCurrency(p.maxValue)}</span>
+                                <CardContent className="p-4 pt-1">
+                                    {/* Investment range */}
+                                    <div className="bg-card p-3 md:p-4 border border-border rounded-xl">
+                                        <div className="flex justify-between items-center gap-4">
+                                            <div>
+                                                <p className="text-[11px] text-muted-foreground uppercase tracking-wide">
+                                                    Minimum investment
+                                                </p>
+
+                                                <p className="mt-1 font-semibold text-sm md:text-base">
+                                                    {formatCurrency(p.minValue)}
+                                                </p>
+                                            </div>
+
+                                            <div className="text-right">
+                                                <p className="text-[11px] text-muted-foreground uppercase tracking-wide">
+                                                    Maximum investment
+                                                </p>
+
+                                                <p className="mt-1 font-semibold text-sm md:text-base">
+                                                    {formatCurrency(p.maxValue)}
+                                                </p>
+                                            </div>
                                         </div>
 
                                         <Separator className="my-3" />
 
-                                        <div className="text-muted-foreground text-xs">
-                                            Updated: {formatDate(p.updatedAt)}
+                                        <div className="flex justify-between items-center gap-3">
+                                            <span className="text-muted-foreground text-xs">
+                                                Last updated
+                                            </span>
+
+                                            <span className="font-medium text-xs">
+                                                {formatDate(p.updatedAt)}
+                                            </span>
                                         </div>
                                     </div>
                                 </CardContent>
@@ -199,6 +258,16 @@ export default function PlanEditor({ plans }: { plans: Plans[] }) {
                                 onChange={(e) => setNewValues((d) => ({ ...d, title: e.target.value }))} />
                         </div>
 
+                        <div className="space-y-2 md:col-span-2">
+                            <Label htmlFor="description">Description</Label>
+                            <textarea placeholder="Enter Description" id="description" className={
+                                cn("bg-background p-2 border border-border focus:border-accent rounded-md outline-0 w-full h-28 resize-none",
+                                    "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+                                    "placeholder:text-[11px] md:placeholder:text-xs xl:placeholder:text-sm",
+                                )} value={newValue?.description ?? active?.description ?? ""}
+                                onChange={(e) => setNewValues((d) => ({ ...d, description: e.target.value }))} />
+                        </div>
+
                         <div className="space-y-2">
                             <Label htmlFor="roi">ROI (%)</Label>
                             <Input id="roi" className="bg-background" inputMode="decimal" value={newValue?.roi ?? active?.roi ?? 0}
@@ -221,12 +290,6 @@ export default function PlanEditor({ plans }: { plans: Plans[] }) {
                             <Label htmlFor="durationDays">Duration (days)</Label>
                             <Input id="durationDays" className="bg-background" inputMode="numeric" value={newValue?.durationDays ?? active?.durationDays ?? 1}
                                 onChange={(e) => setNewValues((d) => ({ ...d, durationDays: toNumberSafe(e.target.value) }))} />
-                        </div>
-
-                        <div className="space-y-2">
-                            <Label htmlFor="maxExecutions">Max Executions</Label>
-                            <Input id="maxExecutions" className="bg-background" inputMode="numeric" value={newValue?.maxExecutions ?? active?.maxExecutions ?? 1}
-                                onChange={(e) => setNewValues((d) => ({ ...d, maxExecutions: toNumberSafe(e.target.value) }))} />
                         </div>
                     </div>
 
