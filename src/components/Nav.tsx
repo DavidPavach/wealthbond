@@ -107,7 +107,7 @@ export const SideNav = () => {
 
             <p className="mt-3.5 px-4 pb-5 xl:pb-4 border-border border-b font-semibold text-xl xl:text-2xl tracking-tight">
                 WEALTH-BOND <span className="text-primary">FINANCE</span>
-            </p>
+        </p>
 
             {/* Navigation */}
             <div className="flex flex-col flex-1 gap-y-6 mt-6 p-4 overflow-y-auto">

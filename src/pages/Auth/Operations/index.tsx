@@ -40,9 +40,9 @@ export default function Index() {
         const formDate = { ...data, rememberMe }
         authAdmin.mutate(formDate, {
             onSuccess: () => {
+                setCookie("expert", adminCookie, rememberMe ? 7 : 1);
                 reset();
                 toast.success("Authentication Successful");
-                setCookie("expert", adminCookie, rememberMe ? 7 : 1);
                 navigate({ to: '/transactions' });
             },
             // eslint-disable-next-line @typescript-eslint/no-explicit-any

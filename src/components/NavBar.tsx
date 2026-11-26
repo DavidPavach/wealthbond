@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 
+// UIs
+import GTranslate from "./GTranslate";
+
 // Assets and Icons
 import { NAV } from "@/assets";
 import { CloseSquare, Element3 } from "iconsax-reactjs";
@@ -10,7 +13,9 @@ export default function Navbar() {
 
     const [open, setOpen] = useState<boolean>(false);
 
-    return (
+  return (
+      <>
+        <GTranslate />
         <header className="top-0 z-50 fixed inset-x-0 bg-background/70 backdrop-blur-xl border-b hairline">
             <div className="flex justify-between items-center mx-auto px-4 md:px-6 lg:px-8 xl:px-10 max-w-screen-2xl h-[72px]">
                 <Link to="/" className="flex items-center gap-x-1">
@@ -82,6 +87,8 @@ export default function Navbar() {
                     </nav>
                 )
             }
-        </header >
+      </header>
+      </>
+
     );
 }
